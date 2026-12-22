@@ -44,7 +44,7 @@ The plugin requires the **DOM** editor renderer. Branch lines are white by defau
 
 | Result | Settings Panel |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/zackdev17/rainbow-indent/main/preview.jpg" width="300" height="1000" alt="Rainbow Indent running in Acode"> | <img src="https://raw.githubusercontent.com/zackdev17/rainbow-indent/main/panel.jpg" width="300" alt="Rainbow Indent settings panel in the Acode sidebar"> |
+| <img src="https://raw.githubusercontent.com/zackdev17/rainbow-indent/main/preview.jpg" width="300" height="5000" alt="Rainbow Indent running in Acode"> | <img src="https://raw.githubusercontent.com/zackdev17/rainbow-indent/main/panel.jpg" width="300" alt="Rainbow Indent settings panel in the Acode sidebar"> |
 
 ## Feature Requests
 
