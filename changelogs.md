@@ -1,7 +1,5 @@
 # Changelog
 
-All notable changes to **Rainbow Indent** are documented in this file.
-
 ## [1.0.2] - Update
 
 ### Added

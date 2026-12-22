@@ -3,9 +3,10 @@
   "name": "Rainbow Indent",
   "main": "main.js",
   "repository": "https://github.com/zackdev17/rainbow-indent",
-  "version": "1.3.4",
+  "version": "1.0.2",
   "license": "MIT",
   "readme": "readme.md",
+  "changelogs": "changelogs.md", 
   "icon": "icon.png",
   "files": [],
   "keywords": [
@@ -14,7 +15,10 @@
   "indentation",
   "guides",
   "code editor",
-  "acode"
+  "acode",
+  "animation",
+  "cursor",
+  "panel"
   ],
   "price": 0,
   "author": { "name": "Zack Dev", "email": "", "github": "zackdev17" }

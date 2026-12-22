@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/zackdev17/rainbow-indent/main/icon.png" alt="Rainbow Indent icon" width="110">
-</p>
-
 # Rainbow Indent
 
 Losing track of which block you are in while coding on a small screen? `Rainbow Indent` for the Acode editor colors every indentation level and draws branch lines to each nested block, so the structure of your code is clear at a glance.
