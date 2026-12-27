@@ -3,7 +3,7 @@
   "name": "Rainbow Indent",
   "main": "main.js",
   "repository": "https://github.com/zackdev17/rainbow-indent",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "license": "MIT",
   "readme": "readme.md",
   "changelogs": "changelogs.md", 
@@ -21,5 +21,9 @@
   "panel"
   ],
   "price": 0,
-  "author": { "name": "Zack Dev", "email": "", "github": "zackdev17" }
+  "author": { 
+    "name": "Zack Dev", 
+    "email": "", 
+    "github": "zackdev17" 
+  }
 }

@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.3] - Update
+
+### Added
+- Added 6 more indentation colors, for a total of 12 level colors. Deeper levels repeat the sequence.
+- Extended every preset (Rainbow, Pastel, Ocean, Sunset, Mono) to 12 colors.
+- The settings panel now shows all 12 color swatches, and the live preview shows 12 nested levels.
+
+### Improved
+- More accurate branch lines. Lines such as `} else {`, `}) => {`, and `} catch (error) {` now get their own branch, because they open a new block.
+- Branch endings are now correct in long blocks. The last branch of a block is detected up to 2000 lines ahead, instead of 300.
+- Faster rendering in large files, because indentation results are cached for each document version.
+- Existing saved color setups are kept. The new levels use the default colors until you change them.
+
 ## [1.0.2] - Update
 
 ### Added

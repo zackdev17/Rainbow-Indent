@@ -2,12 +2,28 @@
   const ID = "acode.plugin.rainbowindent";
 
   const PRESETS = {
-    Rainbow: ["#ff5c6c", "#ffa94d", "#ffe066", "#69db7c", "#4dabf7", "#b197fc"],
-    Pastel: ["#ff9aa2", "#ffb7b2", "#ffdac1", "#e2f0cb", "#b5ead7", "#c7ceea"],
-    Ocean: ["#4dabf7", "#3bc9db", "#38d9a9", "#74c0fc", "#91a7ff", "#9775fa"],
-    Sunset: ["#ff6b6b", "#ff8e53", "#ffb347", "#ffd166", "#f78fb3", "#c77dff"],
-    Mono: ["#f1f3f5", "#ced4da", "#adb5bd", "#868e96", "#6c757d", "#495057"],
+    Rainbow: [
+      "#ff5c6c", "#ffa94d", "#ffe066", "#69db7c", "#4dabf7", "#b197fc",
+      "#f783ac", "#a9e34b", "#38d9a9", "#3bc9db", "#748ffc", "#e599f7",
+    ],
+    Pastel: [
+      "#ff9aa2", "#ffb7b2", "#ffdac1", "#e2f0cb", "#b5ead7", "#c7ceea",
+      "#f4b6e4", "#d4f0a0", "#a0e8d8", "#a0dff0", "#b8c0ff", "#e0bbff",
+    ],
+    Ocean: [
+      "#4dabf7", "#3bc9db", "#38d9a9", "#74c0fc", "#91a7ff", "#9775fa",
+      "#66d9e8", "#63e6be", "#a5d8ff", "#bac8ff", "#d0bfff", "#99e9f2",
+    ],
+    Sunset: [
+      "#ff6b6b", "#ff8e53", "#ffb347", "#ffd166", "#f78fb3", "#c77dff",
+      "#ff7b9c", "#ff9a76", "#ffc971", "#ffe29a", "#e599f7", "#b197fc",
+    ],
+    Mono: [
+      "#f8f9fa", "#e9ecef", "#dee2e6", "#ced4da", "#adb5bd", "#9aa1a9",
+      "#868e96", "#7a828a", "#6c757d", "#5c636a", "#495057", "#3d4349",
+    ],
   };
+  const COLOR_COUNT = 12;
   const DEFAULTS = {
     enabled: true,
     branches: true,
@@ -19,7 +35,12 @@
     cursor: "rainbow",
     cycle: 1.2,
   };
-  const prefs = () => ({ ...DEFAULTS, ...acode.require("settings")?.value?.[ID] });
+  const prefs = () => {
+    const p = { ...DEFAULTS, ...acode.require("settings")?.value?.[ID] };
+    const saved = Array.isArray(p.colors) ? p.colors : [];
+    p.colors = saved.length >= COLOR_COUNT ? saved : [...saved, ...DEFAULTS.colors.slice(saved.length)];
+    return p;
+  };
   const PANEL_ID = "rainbow-indent-panel";
 
   let style, cursorStyle, panelStyle, slot, container;
@@ -47,21 +68,48 @@
       return 0;
     }
 
+    const CLOSER_START = /^\s*[)\]}>]/;
+    const OPENS_BLOCK = /(?:[{(\[]|=>)\s*(?:\/\/.*)?$/;
+    const LOOKAHEAD = 2000;
+
+    let memo = { doc: null, tab: 0, unit: 0, level: new Map(), opener: new Map() };
+    function bind(doc, tabSize, unit) {
+      if (memo.doc !== doc || memo.tab !== tabSize || memo.unit !== unit) {
+        memo = { doc, tab: tabSize, unit, level: new Map(), opener: new Map() };
+      }
+      return memo;
+    }
+
     function levelOf(doc, n, tabSize, unit) {
-      let c = columns(doc.line(n).text, tabSize);
-      if (c < 0) c = Math.min(nearest(doc, n, -1, tabSize), nearest(doc, n, 1, tabSize));
-      return Math.min(Math.floor(c / unit), 40);
+      const m = bind(doc, tabSize, unit);
+      let level = m.level.get(n);
+      if (level === undefined) {
+        let c = columns(doc.line(n).text, tabSize);
+        if (c < 0) c = Math.min(nearest(doc, n, -1, tabSize), nearest(doc, n, 1, tabSize));
+        level = Math.min(Math.floor(c / unit), 40);
+        m.level.set(n, level);
+      }
+      return level;
     }
 
     function isOpener(doc, n, tabSize, unit) {
-      const { text } = doc.line(n);
-      const own = columns(text, tabSize);
-      if (own < 0 || /^\s*[)\]}>]/.test(text)) return false;
-      return Math.floor(nearest(doc, n, 1, tabSize) / unit) > Math.floor(own / unit);
+      const m = bind(doc, tabSize, unit);
+      let result = m.opener.get(n);
+      if (result === undefined) {
+        const { text } = doc.line(n);
+        const own = columns(text, tabSize);
+        if (own < 0 || (CLOSER_START.test(text) && !OPENS_BLOCK.test(text))) {
+          result = false;
+        } else {
+          result = Math.floor(nearest(doc, n, 1, tabSize) / unit) > Math.floor(own / unit);
+        }
+        m.opener.set(n, result);
+      }
+      return result;
     }
 
     function hasMore(doc, n, level, tabSize, unit) {
-      for (let m = n + 1; m <= doc.lines && m <= n + 300; m++) {
+      for (let m = n + 1; m <= doc.lines && m <= n + LOOKAHEAD; m++) {
         if (columns(doc.line(m).text, tabSize) < 0) continue;
         const l = levelOf(doc, m, tabSize, unit);
         if (l < level) return false;
@@ -344,8 +392,8 @@
     return label;
   }
 
-  const PREVIEW_LEVELS = [0, 1, 2, 3, 4, 5, 6, 5, 3, 2, 1];
-  const PREVIEW_STEP = 14;
+  const PREVIEW_LEVELS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 10, 7, 4, 2, 1];
+  const PREVIEW_STEP = 12;
   const PREVIEW_ROW = 22;
 
   function previewRow(n, p) {
@@ -396,7 +444,7 @@
       const p = prefs();
       box.replaceChildren(...PREVIEW_LEVELS.map((L, n) =>
         h("div", { class: "ri-prow", style: previewRow(n, p) },
-          h("span", { class: "ri-token", style: `margin-left:${L * PREVIEW_STEP + 8}px;width:${40 + ((n * 23) % 50)}px` }))));
+          h("span", { class: "ri-token", style: `margin-left:${L * PREVIEW_STEP + 8}px;width:${30 + ((n * 23) % 50)}px` }))));
     };
     setTimeout(refreshPreview, 0);
     return box;
@@ -487,6 +535,7 @@
       .ri-color.small { width: 56px; height: 30px; }
       .ri-color input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; }
       .ri-swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0; }
+      .ri-swatches .ri-color { height: 36px; }
       .ri-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
       .ri-preset { border: 0; border-radius: 7px; padding: 5px 10px; font-size: 12px; font-weight: 600; color: #111; text-shadow: 0 0 3px rgba(255,255,255,.7); }
       .ri-preview { border-radius: 8px; background: rgba(0,0,0,.25); padding: 8px 6px; overflow: hidden; }

@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/zackdev17/rainbow-indent/main/icon.png" alt="LOGO" width="110">
-</p>
-
 # Rainbow Indent
 
 Losing track of which block you are in while coding on a small screen? `Rainbow Indent` for the Acode editor colors every indentation level and draws branch lines to each nested block, so the structure of your code is clear at a glance.
@@ -18,8 +14,8 @@ No build step is required. Install `rainbow-indent.zip` in Acode through **Plugi
 
 ## Features
 
-- **Rainbow Guides**: Each indentation level has its own color.
-- **Branch Lines**: Dashed lines with horizontal connectors point to every line that opens a block.
+- **Rainbow Guides**: Twelve indentation levels, each with its own color. Deeper levels repeat the sequence.
+- **Branch Lines**: Dashed lines with horizontal connectors point to every line that opens a block, including `} else {` and `}) => {` lines.
 - **Sidebar Settings Panel**: Pick colors, presets, intensity, line width, and cursor animation in one place, with live preview.
 - **Word Wrap Support**: Guides stay aligned when long lines wrap.
 - **Smooth Cursor Animation**: The text cursor blinks in the VS Code "expand" style. It shrinks to the center and grows back, and in rainbow mode it changes color on every blink.
@@ -32,7 +28,7 @@ Tap the Rainbow Indent icon in the Acode sidebar to open the settings panel. Eve
 | Section | Options |
 | --- | --- |
 | Enabled | Turn the plugin on or off |
-| Indent colors | Pick each of the six level colors, or choose a preset (Rainbow, Pastel, Ocean, Sunset, Mono). Adjust intensity and line width |
+| Indent colors | Pick each of the twelve level colors, or choose a preset (Rainbow, Pastel, Ocean, Sunset, Mono). Adjust intensity and line width |
 | Branch lines | Show or hide branches, branch color, and intensity |
 | Cursor animation | Rainbow (expand with a color change on every blink), Expand, or Default. Adjust the blink duration |
 
